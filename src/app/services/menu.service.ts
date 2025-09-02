@@ -1,16 +1,14 @@
 import { inject, Injectable } from "@angular/core";
-import { BehaviorSubject, firstValueFrom } from "rxjs";
+import { lastValueFrom } from "rxjs";
 import { ApiMenuItem, MenuResponse, TreeNode } from "../models/tree-node.model";
 import { HttpService } from "./http.service";
 
 @Injectable({ providedIn: "root" })
 export class MenuService {
   private readonly http = inject(HttpService);
-  private readonly loadingSubject = new BehaviorSubject<boolean>(false);
-  loading$ = this.loadingSubject.asObservable();
 
   async getMenuData() {
-    return firstValueFrom(
+    return lastValueFrom(
       this.http.get<MenuResponse>("MenuMasters/GetMenuMasterList/173/98/145")
     );
   }
