@@ -1,0 +1,31 @@
+<ul class="tree">
+  @for (node of nodes(); track node.id) {
+  <li (click)="toggleNode(node); select.emit(node); $event.stopPropagation()">
+    <div class="node" [class.selected]="selectedId() === node.id">
+      @if (node.children?.length) {
+      <button class="caret" type="button">
+        <i class="material-icons">{{
+          node.expanded ? "expand_more" : "chevron_right"
+        }}</i>
+      </button>
+      } @else {
+      <span class="bullet"
+        ><i class="material-icons">fiber_manual_record</i></span
+      >
+      }
+
+      <button class="label" type="button">
+        {{ node.name }}
+      </button>
+    </div>
+
+    @if (node.expanded && node.children?.length) {
+    <app-tree-children
+      [nodes]="node.children ?? []"
+      [selectedId]="selectedId()"
+      (select)="select.emit($event)"
+    ></app-tree-children>
+    }
+  </li>
+  }
+</ul>

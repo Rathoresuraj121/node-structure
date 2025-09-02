@@ -1,0 +1,6 @@
+node_modules
+.angular
+__MACOSX
+yarn.lock
+src/app/.DS_Store
+src/.DS_Store

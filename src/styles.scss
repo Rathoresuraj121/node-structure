@@ -1,0 +1,149 @@
+@use "@angular/material" as mat;
+
+html {
+  @include mat.theme(
+    (
+      color: (
+        primary: mat.$azure-palette,
+        tertiary: mat.$blue-palette,
+      ),
+      typography: Roboto,
+      density: 0,
+    )
+  );
+}
+
+body {
+  // Default the application to a light color theme. This can be changed to
+  // `dark` to enable the dark color theme, or to `light dark` to defer to the
+  // user's system settings.
+  color-scheme: light;
+
+  // Set a default background, font and text colors for the application using
+  // Angular Material's system-level CSS variables. Learn more about these
+  // variables at https://material.angular.dev/guide/system-variables
+  background-color: var(--mat-sys-surface);
+  color: var(--mat-sys-on-surface);
+  font: var(--mat-sys-body-medium);
+
+  // Reset the user agent margin.
+  margin: 0;
+}
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 16px;
+  color: #111827;
+  background: #fafafa;
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+}
+
+ul {
+  padding-left: 0;
+  margin: 0;
+}
+
+.loading-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+button {
+  font: inherit;
+}
+
+.tree {
+  list-style: none;
+  padding-left: 0;
+  margin: 0;
+
+  li {
+    list-style: none;
+  }
+
+  .node {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 12px;
+    border-radius: 6px;
+
+    .icon {
+      width: 1rem;
+      margin-right: 0.5rem;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    &:hover {
+      background-color: #f5f7fb;
+    }
+
+    &.selected {
+      background-color: #2f6cfb;
+      color: #fff;
+    }
+
+    .caret {
+      width: 28px;
+      height: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: none;
+      background: transparent;
+      color: inherit;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .bullet {
+      width: 28px;
+      height: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #9ca3af;
+      .material-icons {
+        font-size: 10px;
+      }
+    }
+
+    .label {
+      flex: 1;
+      text-align: left;
+      background: transparent;
+      border: none;
+      color: inherit;
+      font-size: 16px;
+      cursor: pointer;
+      padding: 0;
+    }
+  }
+
+  .node-name {
+    margin-left: 0.5rem;
+  }
+}
+
+.tree-card {
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 8px;
+  max-width: 360px;
+  background: #fff;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.02) inset;
+}
+
+/* nested indentation */
+app-tree-children > .tree {
+  padding-left: 20px;
+}
